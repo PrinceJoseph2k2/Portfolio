@@ -1,0 +1,49 @@
+{% extends 'myportfolio/base.html' %}
+
+{% block content %}
+<!-- HEADER -->
+<div class="about-header reveal">
+    <div class="container-fluid px-4 px-md-5">
+        <p class="about-label">01 — About</p>
+        <h1 class="about-big-title">About<br>Me.</h1>
+    </div>
+    <span class="line-anim" style="margin-top:2.5rem;"></span>
+</div>
+
+<!-- BODY GRID -->
+<div class="about-grid">
+    <!-- Sidebar -->
+    <div class="about-sidebar reveal">
+        <ul class="sidebar-index">
+            <li><span class="sidebar-num">01</span> Background</li>
+            <li><span class="sidebar-num">02</span> Goals</li>
+            <li><span class="sidebar-num">03</span> Interests</li>
+        </ul>
+    </div>
+
+    <!-- Content -->
+    <div class="about-content">
+        <div class="about-section reveal">
+            <p class="section-label">01 — Background</p>
+            <h3>Personal<br>Background</h3>
+            <p>{{ background }}</p>
+        </div>
+
+        <div class="about-section reveal">
+            <p class="section-label">02 — Goals</p>
+            <h3>Career Interests<br>&amp; Goals</h3>
+            <p>{{ goals }}</p>
+        </div>
+
+        <div class="about-section reveal">
+            <p class="section-label">03 — Interests</p>
+            <h3>Areas of<br>Interest</h3>
+            <div class="interest-cloud stagger">
+                {% for interest in interests.split|slice:":8" %}
+                <span class="interest-tag"><span>{{ interest }}</span></span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

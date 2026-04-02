@@ -1,0 +1,43 @@
+{% extends 'myportfolio/base.html' %}
+
+{% block content %}
+<!-- HEADER -->
+<div class="edu-header reveal">
+    <div class="container-fluid px-4 px-md-5">
+        <p class="edu-label">04 — Education</p>
+        <h1 class="edu-big-title">Education<br>&amp; Formation.</h1>
+    </div>
+    <span class="line-anim" style="margin-top:2.5rem;"></span>
+</div>
+
+<!-- TIMELINE -->
+<div class="container-fluid px-4 px-md-5">
+    {% if education_list %}
+    <div class="edu-timeline stagger">
+        {% for education in education_list %}
+        <div class="edu-entry">
+            <div class="edu-year-col">
+                <span class="edu-year">
+                    {{ education.start_year }}<br>
+                    —<br>
+                    {% if education.end_year %}{{ education.end_year }}{% else %}Now{% endif %}
+                </span>
+            </div>
+            <div class="edu-card">
+                <h2 class="edu-institution">{{ education.institution }}</h2>
+                <p class="edu-degree">{{ education.degree }}</p>
+                {% if education.field_of_study %}
+                <p class="edu-field">{{ education.field_of_study }}</p>
+                {% endif %}
+                {% if education.description %}
+                <p class="edu-description">{{ education.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-edu reveal">No education entries added yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

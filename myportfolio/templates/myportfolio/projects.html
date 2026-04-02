@@ -1,0 +1,80 @@
+{% extends 'myportfolio/base.html' %}
+
+{% block content %}
+<!-- HEADER -->
+<div class="projects-header reveal">
+    <div class="container-fluid px-4 px-md-5">
+        <p class="projects-label">03 — Projects</p>
+        <h1 class="projects-big-title">My<br>Work.</h1>
+    </div>
+    <span class="line-anim" style="margin-top:2.5rem;"></span>
+</div>
+
+<!-- LIST -->
+{% if projects %}
+    {% for project in projects %}
+    <div class="project-item reveal">
+        <div class="project-num">{{ forloop.counter|stringformat:"02d" }}</div>
+        <div class="project-body">
+            <div>
+                <h2 class="project-title">{{ project.title }}</h2>
+                <p class="project-desc">{{ project.description|truncatewords:40 }}</p>
+                <p class="project-tech">
+                    <strong style="font-weight:400;">Tools —</strong> {{ project.technologies }}
+                </p>
+            </div>
+            <div class="d-flex flex-column gap-2 align-items-start">
+                {% if project.image %}
+                <!-- Thumbnail image - clickable -->
+                <img src="{{ project.image.url }}" 
+                     class="project-img-thumb" 
+                     alt="{{ project.title }}"
+                     data-bs-toggle="modal" 
+                     data-bs-target="#imageModal{{ project.id }}"
+                     style="cursor: pointer; max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0;">
+                {% endif %}
+                <div class="project-links">
+                    {% if project.github_link %}
+                    <a href="{{ project.github_link }}" class="proj-link" target="_blank">
+                        <i class="fab fa-github"></i><span>GitHub</span>
+                    </a>
+                    {% endif %}
+                    {% if project.live_link %}
+                    <a href="{{ project.live_link }}" class="proj-link" target="_blank">
+                        <i class="fas fa-arrow-up-right-from-square"></i><span>Live</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for each project -->
+    <div class="modal fade" id="imageModal{{ project.id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" style="background: transparent; border: none;">
+                <div class="modal-body" style="padding: 0;">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" 
+                            data-bs-dismiss="modal" aria-label="Close" 
+                            style="z-index: 1; background-color: rgba(0,0,0,0.5); border-radius: 50%; padding: 10px;">
+                    </button>
+                    <img src="{{ project.image.url }}" 
+                         class="img-fluid" 
+                         alt="{{ project.title }}"
+                         style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+                    <div class="mt-3 text-center text-white">
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.description|truncatewords:30 }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="empty-state reveal">
+    <span class="empty-num">—</span>
+    <p>No projects added yet. Check back soon.</p>
+</div>
+{% endif %}
+{% endblock %}

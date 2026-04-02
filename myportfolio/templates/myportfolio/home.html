@@ -1,0 +1,44 @@
+{% extends 'myportfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="hero-wrap">
+    <!-- LEFT -->
+    <div class="hero-left">
+        <span class="hero-eyebrow">Portfolio — Graphics Designer</span>
+        <h1 class="hero-name">{{ name }}</h1>
+        <p class="hero-title">{{ title }}</p>
+        <p class="hero-tagline">{{ tagline }}</p>
+        <div class="hero-cta">
+            <a href="{% url 'projects' %}" class="btn btn-primary">View My Work</a>
+            <a href="{% url 'contact' %}" class="btn btn-outline-primary">Contact Me</a>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hero-right">
+        <div class="profile-frame">
+            <img src="{% static 'myportfolio/images/profile.jpg' %}" alt="{{ name }}"
+                 onerror="this.parentElement.innerHTML='<div class=\'profile-placeholder\'><i class=\'fas fa-user\'></i></div>'">
+        </div>
+    </div>
+
+    <!-- TICKER -->
+    <div class="hero-ticker">
+        <span class="ticker-track">
+            Graphics Design <span class="ticker-sep">✦</span>
+            Visual Storytelling <span class="ticker-sep">✦</span>
+            Brand Identity <span class="ticker-sep">✦</span>
+            Print &amp; Digital <span class="ticker-sep">✦</span>
+            Typography <span class="ticker-sep">✦</span>
+            Art Direction <span class="ticker-sep">✦</span>
+            Graphics Design <span class="ticker-sep">✦</span>
+            Visual Storytelling <span class="ticker-sep">✦</span>
+            Brand Identity <span class="ticker-sep">✦</span>
+            Print &amp; Digital <span class="ticker-sep">✦</span>
+            Typography <span class="ticker-sep">✦</span>
+            Art Direction <span class="ticker-sep">✦</span>
+        </span>
+    </div>
+</div>
+{% endblock %}

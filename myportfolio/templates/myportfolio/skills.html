@@ -1,0 +1,41 @@
+{% extends 'myportfolio/base.html' %}
+
+{% block content %}
+<!-- HEADER -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<div class="skills-header reveal">
+    <div class="container-fluid px-4 px-md-5">
+        <p class="skills-label">02 — Skills</p>
+        <h1 class="skills-big-title">My<br>Skills.</h1>
+    </div>
+    <span class="line-anim" style="margin-top:2.5rem;"></span>
+</div>
+
+<!-- SKILL CATEGORIES -->
+<div class="container-fluid px-4 px-md-5 py-5">
+    {% for category, skills in skills_by_category.items %}
+    <div class="cat-block reveal">
+        <div class="cat-header">
+            <h2 class="cat-name">{{ category }}</h2>
+            <span class="cat-count">{{ skills|length }} skill{{ skills|length|pluralize }}</span>
+        </div>
+
+        <div class="stagger">
+            {% for skill in skills %}
+            <div class="skill-row"
+                 style="--bar-w: {% if skill.level == 'Expert' %}90%{% elif skill.level == 'Advanced' %}75%{% elif skill.level == 'Intermediate' %}60%{% else %}40%{% endif %}">
+                <div class="skill-name-wrap">
+                    {% if skill.icon %}<i class="{{ skill.icon }}"></i>{% endif %}
+                    <span class="skill-name">{{ skill.name }}</span>
+                </div>
+                <span class="skill-level-label">{{ skill.level }}</span>
+                <div class="skill-bar-wrap">
+                    <div class="skill-bar-fill"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
